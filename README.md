@@ -1,42 +1,21 @@
-# MediKiosk – Multilingual Voice & AI-Assisted Clinical Intake Suite
+# Smart Credit Underwriting Platform
 
-**MediKiosk** is a multilingual, voice-assisted healthcare kiosk and Electronic Medical Records (EMR) platform designed to streamline patient registration, clinical history collection, and doctor workflows in hospital OPDs.
+The **Smart Credit Underwriting Platform** is a full-stack credit decisioning application designed to streamline loan evaluation for Non-Banking Financial Companies (NBFCs). It features a configurable Business Rule Engine (BRE), ML-based credit risk assessment, loan simulation, and multi-level exception approval workflows.
 
-The platform provides an interactive patient kiosk that enables individuals to complete structured medical intake in their preferred language before consultation. It also offers a doctor dashboard for reviewing patient information, managing OPD queues, and accessing AI-assisted clinical summaries.
-
-Built using React, TypeScript, and Tailwind CSS on the frontend, with a Python FastAPI backend, the application integrates multilingual voice services, document OCR, AI-assisted clinical processing, and healthcare interoperability adapters.
+Built with a React and TypeScript frontend, a Node.js and Express backend, and MongoDB for data persistence, the platform enables structured credit evaluation, configurable lending policies, secure application management, and explainable loan decisions.
 
 ## ✨ Features
 
-### **Patient Kiosk**
-
-- **Multilingual Voice Intake:** Supports voice-assisted patient interactions in Hindi, Marathi, and English using Web Speech API and configurable Bhashini integration.
-- **SOCRATES Symptom Assessment:** Collects structured medical history, including symptom location, onset, character, radiation, associated symptoms, timing, aggravating factors, and severity.
-- **AYUSH Self-Assessment:** Captures Agni, Koshtha, and Prakriti information for structured traditional health assessments.
-- **Voice Interaction:** Provides speech recognition, text-to-speech, and interactive voice feedback.
-- **Prescription OCR:** Supports camera-based document scanning and file uploads for prescription digitization.
-- **Digital OPD Token Generation:** Generates patient queue tokens with triage priority indicators.
-- **Interactive Patient Interface:** Provides a touch-friendly interface for guided patient registration and information collection.
-
-### **Doctor EMR Dashboard**
-
-- **Live OPD Queue Dashboard:** Displays patient queues, token information, and priority alerts.
-- **Clinical Information Review:** Presents structured patient history and symptom information collected through the kiosk.
-- **AI-Assisted Clinical Drafts:** Generates structured clinical summaries with source traceability.
-- **Emergency Escalation:** Highlights potential red-flag symptoms for further clinical assessment.
-- **AYUSH Assessment Matrix:** Displays Ashtavidha Pariksha, Agni, and Prakriti information.
-- **Herb-Drug Safety Engine:** Identifies potential interactions between traditional formulations and prescribed medications.
-- **Diagnostic Coding:** Supports ICD-11 and NAMASTE terminology mapping.
-- **Doctor Workflow Management:** Provides tools for patient review, clinical documentation, and OPD queue management.
-
-### **AI & Healthcare Integrations**
-
-- **Gemini Integration:** Modular LLM adapter for AI-assisted clinical information processing.
-- **Bhashini Integration:** Adapter-based multilingual language service integration.
-- **OCR Integration:** Supports configurable vision-based OCR and mock processing adapters.
-- **ABDM Integration:** Includes an ABDM sandbox adapter architecture for healthcare interoperability.
-- **Clinical Rules Engine:** Implements structured clinical rules and red-flag assessment workflows.
-- **Audit Support:** Provides audit-related functionality for application operations.
+- **Configurable Business Rule Engine:** Dynamically evaluates credit applications using configurable rules, conditions, thresholds, actions, and reason codes without modifying core decision-making logic.
+- **ML-Based Credit Risk Assessment:** Integrates a Python-based machine learning service for credit risk evaluation and risk classification.
+- **Loan Eligibility & Simulation:** Evaluates applicant financial information and calculates loan eligibility, EMI, and applicable pricing.
+- **Multi-Level Exception Approval:** Implements L1 Manager and L2 Credit Head approval workflows for applications requiring manual review.
+- **Secure Authentication:** Implements JWT-based authentication, password hashing, and Role-Based Access Control (RBAC).
+- **Applicant Data Management:** Handles applicant information, financial details, credit indicators, and application records.
+- **PDF Document Processing:** Integrates a FastAPI-based extraction service using pdfplumber for processing financial documents.
+- **Audit Trail:** Maintains SHA-256 hash-chained audit records to provide tamper-evident tracking of application decisions and changes.
+- **Data Privacy:** Implements masking of sensitive applicant information in application responses and logs.
+- **Rule Management:** Allows authorized administrators to manage and update underwriting rules through the application.
 
 ---
 
@@ -44,189 +23,163 @@ Built using React, TypeScript, and Tailwind CSS on the frontend, with a Python F
 
 ### **Frontend**
 
-- **Framework:** React 18
-- **Language:** TypeScript
+- **Framework:** React with TypeScript
 - **Build Tool:** Vite
 - **Styling:** Tailwind CSS
-- **Routing:** React Router DOM
+- **UI Components:** Radix UI
 - **Icons:** Lucide React
+- **API Client:** Axios
+- **State Management:** TanStack React Query
 
 ### **Backend**
 
-- **Language:** Python 3.10+
+- **Runtime:** Node.js
+- **Framework:** Express.js
+- **Language:** JavaScript
+- **Database Integration:** Mongoose
+- **Authentication:** JSON Web Tokens (JWT)
+- **Password Security:** bcryptjs
+- **API Protection:** Express Rate Limit
+
+### **Database**
+
+- **Database:** MongoDB
+- **ODM:** Mongoose
+
+### **Machine Learning & Document Processing**
+
+- **Language:** Python
 - **Framework:** FastAPI
+- **Machine Learning:** Scikit-learn
+- **Model Storage:** Joblib
+- **PDF Processing:** pdfplumber
 - **API Server:** Uvicorn
-- **Validation:** Pydantic
-- **Authentication:** JWT and Passlib
-
-### **Database & Storage**
-
-- **ORM:** SQLAlchemy
-- **Development Database:** SQLite
-- **Production Database:** PostgreSQL
-- **Database Migration:** Alembic
-- **Caching:** Redis
-
-### **AI & Integrations**
-
-- **LLM:** Google Gemini Adapter
-- **Multilingual Services:** Bhashini Adapter
-- **Speech Recognition:** Web Speech API
-- **Speech Synthesis:** Web Speech API
-- **OCR:** Vision OCR Adapter
-- **Healthcare Interoperability:** ABDM Sandbox Adapter
-
-### **Deployment**
-
-- Docker
-- Docker Compose
 
 ---
 
 ## 🏗️ System Architecture
 
-MediKiosk follows a modular frontend-backend architecture with independent integration adapters for AI, language processing, OCR, and healthcare interoperability.
+The application follows a modular architecture with separate frontend, backend, and Python-based extraction and ML services.
 
 ```text
-                PATIENT KIOSK
-                      |
-                      v
               React + TypeScript
-                  Frontend
-                      |
-                  REST APIs
-                      |
-                      v
-                FastAPI Backend
-                      |
-          +-----------+-----------+
-          |           |           |
-          v           v           v
-       Patient     Documents   Authentication
-       Intake        OCR
-          |           |           |
-          +-----------+-----------+
-                      |
-               Clinical Rules
-                   Engine
-                      |
-          +-----------+-----------+
-          |           |           |
-          v           v           v
-        Gemini    Bhashini     ABDM
-        Adapter    Adapter    Adapter
-                      |
-                      v
-               Database Layer
-                      |
-                      v
-               DOCTOR EMR
-                      |
-               Doctor Dashboard
-                      |
-              Patient Queue
-              Clinical Review
+                    Frontend
+                       |
+                       | REST APIs
+                       |
+                       v
+               Node.js + Express
+                 Backend API
+                       |
+          +------------+------------+
+          |            |            |
+          v            v            v
+      MongoDB      Rule Engine   Authentication
+          |            |
+          |            v
+          |       Risk Evaluation
+          |            |
+          |       Decision Engine
+          |            |
+          |     +------+------+
+          |     |      |      |
+          |   Approve Reject Exception
+          |                   |
+          |              L1 / L2 Review
+          |
+          v
+       Audit Trail
+
+          Python FastAPI Service
+                  |
+          +-------+-------+
+          |               |
+          v               v
+      PDF Extraction  ML Risk Model
 ```
 
 ---
 
 ## 📂 Project Structure
 
-The repository is organized into two main components:
+The repository is organized into three main components:
 
 ```text
-MediKiosk/
+Smart-Credit-Underwriting-Platform/
 │
-├── client/                          # React + TypeScript frontend
+├── backend/                         # Node.js + Express backend
 │   ├── src/
-│   │   ├── pages/
-│   │   │   ├── PatientKioskApp.tsx  # Patient kiosk interface
-│   │   │   └── DoctorDashboardApp.tsx
-│   │   │                            # Doctor EMR dashboard
-│   │   │
-│   │   ├── routes/
-│   │   │   └── AppRoutes.tsx        # Application routing
-│   │   │
-│   │   ├── services/
-│   │   │   └── api.ts               # API integration
-│   │   │
-│   │   ├── App.tsx
-│   │   ├── main.tsx
-│   │   └── index.css
+│   │   ├── config/                  # Database and environment configuration
+│   │   ├── controllers/              # Application controllers
+│   │   ├── middleware/               # Authentication and rate limiting
+│   │   ├── models/                   # MongoDB models
+│   │   ├── routes/                   # REST API routes
+│   │   ├── scripts/                  # Seed and testing scripts
+│   │   ├── services/                 # Business logic and services
+│   │   └── utils/                    # Utility functions
 │   │
+│   ├── server.js                     # Backend entry point
 │   ├── package.json
-│   ├── tailwind.config.js
+│   └── .env.example
+│
+├── frontend/                         # React + TypeScript frontend
+│   ├── src/
+│   │   ├── components/               # Reusable UI components
+│   │   ├── pages/                    # Application pages
+│   │   ├── assets/                   # Static assets
+│   │   └── App.tsx                   # Main application component
+│   │
+│   ├── public/
+│   ├── package.json
 │   └── vite.config.ts
 │
-├── server/                          # Python FastAPI backend
-│   ├── app/
-│   │   ├── adapters/
-│   │   │   ├── abdm/                # ABDM integration
-│   │   │   ├── language/            # Bhashini integration
-│   │   │   ├── llm/                 # Gemini integration
-│   │   │   └── ocr/                 # OCR integration
-│   │   │
-│   │   ├── api/
-│   │   │   └── v1/
-│   │   │       ├── abdm.py
-│   │   │       ├── auth.py
-│   │   │       ├── consents.py
-│   │   │       ├── conversation.py
-│   │   │       ├── doctor.py
-│   │   │       └── patients.py
-│   │   │
-│   │   ├── core/
-│   │   │   ├── audit.py
-│   │   │   ├── rules_engine.py
-│   │   │   └── security.py
-│   │   │
-│   │   ├── models/
-│   │   │   └── schema_definitions.py
-│   │   │
-│   │   └── schemas/
-│   │       └── kiosk_and_doctor_schemas.py
+├── extractor-service/                # Python extraction and ML service
+│   ├── ml/
+│   │   ├── model.joblib
+│   │   ├── model_meta.json
+│   │   ├── risk_model.py
+│   │   └── train_model.py
 │   │
 │   ├── main.py
-│   ├── config.py
-│   ├── database.py
-│   ├── requirements.txt
-│   └── Dockerfile
+│   └── requirements.txt
 │
-├── details/                         # Project documentation
-├── docker-compose.yml
-├── .env.example
-└── README.md
+├── PROBLEM_STATEMENT.md
+└── .gitignore
 ```
-## 🌐 Application Interfaces
-
-| Interface | Description |
-|---|---|
-| Patient Kiosk | Patient registration and multilingual clinical intake |
-| Doctor Dashboard | OPD queue and clinical information review |
-| FastAPI Swagger | Interactive backend API documentation |
-
 ---
 
-## 🔄 Key Technical Implementations
+## 🔄 Credit Decision Workflow
 
-1. **Multilingual Voice Interaction:** Integrates browser-based speech recognition and synthesis with configurable language service adapters.
-2. **Structured Clinical Intake:** Implements SOCRATES-based symptom collection and AYUSH assessment workflows.
-3. **Modular Integration Architecture:** Separates Gemini, Bhashini, OCR, and ABDM integrations into independent adapters.
-4. **Clinical Rules Engine:** Supports structured clinical assessment and red-flag escalation workflows.
-5. **Doctor EMR Workflow:** Connects patient intake information with doctor-facing patient review and queue management.
-6. **Containerized Deployment:** Provides Docker and Docker Compose configurations for application services.
+1. Loan application submission.
+2. Applicant data validation and normalization.
+3. Financial metric calculation.
+4. Configurable business rule evaluation.
+5. ML-based credit risk assessment.
+6. Decision generation.
+7. Loan eligibility and pricing calculation.
+8. Exception approval when required.
+9. Audit trail generation.
+
+### Decision Outcomes
+
+- **APPROVED:** Application satisfies the configured approval conditions.
+- **HARD_REJECT:** Application triggers a mandatory rejection rule.
+- **EXCEPTION_L1:** Application requires first-level approval.
+- **EXCEPTION_L2:** Application requires second-level approval.
+- **INSUFFICIENT_DATA:** Application does not contain sufficient information for evaluation.
 
 ---
 
 ## 🔮 Future Enhancements
 
-- Offline AI and speech recognition capabilities for low-connectivity healthcare environments.
-- Support for additional Indian regional languages.
-- Integration with healthcare monitoring devices.
-- Expanded ABDM interoperability and FHIR-based data exchange.
-- Enhanced clinical analytics and reporting.
-- Additional automated testing and performance monitoring.
+- Integration with external credit bureau APIs.
+- Advanced financial document extraction.
+- Enhanced credit risk prediction models.
+- Advanced underwriting analytics and reporting.
+- Additional automated testing and monitoring.
+- Improved deployment and scalability.
 
 ---
-- Live Demo: [Open MediKiosk](https://swasthyasahayak-three.vercel.app/)
 
+
+This project uses a synthetic credit policy for demonstration and educational purposes. It is not an actual NBFC underwriting system and should not be used as the sole basis for real-world lending decisions.
