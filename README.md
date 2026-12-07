@@ -197,21 +197,6 @@ MediKiosk/
 ├── .env.example
 └── README.md
 ```
-
----
-
-## 🚀 Installation & Setup Guide
-
-### Prerequisites
-
-Ensure the following are installed:
-
-- Node.js 18+
-- Python 3.10+
-- npm
-- Git
-- Docker and Docker Compose (optional)
-
 ## 🌐 Application Interfaces
 
 | Interface | Description |
