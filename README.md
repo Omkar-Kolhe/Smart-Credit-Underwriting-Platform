@@ -180,6 +180,3 @@ Smart-Credit-Underwriting-Platform/
 - Improved deployment and scalability.
 
 ---
-
-
-This project uses a synthetic credit policy for demonstration and educational purposes. It is not an actual NBFC underwriting system and should not be used as the sole basis for real-world lending decisions.
